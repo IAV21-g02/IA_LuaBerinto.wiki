@@ -1,5 +1,3 @@
-# <a name = "escenario"></a> Generación procedural del escenario
-
 Nuestro primer paso a la hora de implementar nuestro proyecto fue desarrollar un entorno jugable en el que pudiésemos trabajar con nuestra IA y realizar las pruebas necesarias sin problemas.  Para ello nos pusimos a investigar sobre algoritmos utilizados para la generación automática de laberintos de entre los que destacamos los siguientes:
 
 ## Algoritmo de **Aldous-Broder**
