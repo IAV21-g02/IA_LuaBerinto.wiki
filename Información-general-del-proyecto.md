@@ -1,0 +1,22 @@
+# LUAberinto
+¡¡Bienvenido a la wiki del proyecto **LUAberinto**!!
+
+Este proyecto surge como trabajo final para la asignatura de **Inteligencia Artificial para Videojuegos** del Grado de Desarrollo de Videjuegos de la **Universidad Complutense de Madrid** (UCM) desarrollado por [**Amaro Francisco Blest Polo**](https://github.com/Sounagix), [**Aurora García Jover**](https://github.com/auroraGJ) y [**Leire Osés Sánchez**](https://github.com/leoses).
+
+# Detalles del proyecto
+
+### Introducción
+
+El proyecto realizado para esta práctica final puede dividirse en las siguientes categorías:
+
+- **Generación procedural** de un entorno de pruebas (laberinto) para testear en diversas situaciones nuestra IA resolutora. Para ello emplearemos una técnica de construcción de laberintos basada en el algoritmo [**Deep Search**](https://es.wikipedia.org/wiki/B%C3%BAsqueda_en_profundidad) de la teoría de **Grafos**. Para obtener más detalles de la implementación realizada consultar el apartado [**Generación procedural del escenario**](#escenario)
+
+- **IA resolutora con memoria**
+
+### Contribución relativa
+
+- Amaro Blest: x%
+- Aurora García: x%
+- Leire Osés: x%
+
+### Índice del proyecto
