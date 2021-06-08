@@ -1,6 +1,3 @@
-# LUAberinto
-¡Bienvenido a la wiki del proyecto **LUAberinto**!
-
 Este proyecto surge como trabajo final para la asignatura de **Inteligencia Artificial para Videojuegos** del Grado de Desarrollo de Videjuegos de la **Universidad Complutense de Madrid** (UCM) desarrollado por [**Amaro Francisco Blest Polo**](https://github.com/Sounagix), [**Aurora García Jover**](https://github.com/auroraGJ) y [**Leire Osés Sánchez**](https://github.com/leoses).
 
 ## Introducción
