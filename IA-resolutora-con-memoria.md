@@ -18,8 +18,25 @@ Por los motivos expuestos previamente decidimos continuar con nuestra investigac
 
 ## Algoritmo de **Tremaux**
 
-    (rellenar)
+Nuestra primera aproximación al algoritmo de **Tremaux** ocurrió antes incluso de saber que se trataba de un algoritmo ya definido y no sólo sacado de nuestra mente. Pensando en como podíamos mejorar el algoritmo de la **mano derecha**, se nos ocurrió guardarnos en una **pila** las **bifurcaciones** que nos encontrásemos explorando el laberinto y cuando las hubiésemos recorrido y comprobado que no hemos llegado a la salida, retroceder hasta la bifurcación anterior y repetir.
+
+Poco tiempo después, mientras seguíamos investigando, encontramos específicamente el proceso a seguir para resolver laberintos:
+
+- No trates de seguir el mismo camino **dos veces**.
+- Si llegas a una **bifurcación** que no has visitado nunca puedes **ir por cualquiera** de los caminos que confluyen en dicha casilla.
+- Si llegas a un **callejón sin salida** o a un **cruce** que ya habías **visitado** retrocedes camino hasta la intersección anterior.
+
+        (si se pueden meter gifs, meter uno aquí con la explicación estaría rechulon)
+
+Puesto que la implementación de este algoritmo era relativamente sencilla si representábamos nuestro laberinto en forma de grafo decidimos apostar por esta implementación. Además encontramos otra ventaja a la hora de realizar esta implementación: podíamos combinarla con el algoritmo de **Dijkstra**, también de la teoría de grafos, para obtener el camino más corto a los objetos una vez nos encontremos con el NPC que los necesita.
 
 # Implementación
 
-    (rellenar)
+## Script Grafo
+## Script LaberintoManager
+## Script Jugador
+## Script Casilla
+## Script CasillaTrigger
+## Script Muro
+## Script ObjetivoBehaviour
+## Script NPC
