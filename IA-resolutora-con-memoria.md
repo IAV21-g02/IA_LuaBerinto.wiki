@@ -68,32 +68,47 @@ Contiene la información sobre la posición del su posición(el Index de la casi
 
 ## Algoritmo de **Tremaux**
 Este es el algoritmo que finalmente decidimos utilizar para la exploración del laberinto, nos asegura recorrer el laberinto completo, sin dejarnos ninguna parte por visitar.
+
 Lo implementamos de la siguiente forma:
 Avanzamos casilla a casilla, siempre por las que aun no han sido visitadas guardando las casillas por las que hemos pasado en una pila, cuando llegamos a una intersección, la guardamos en una pila y elegimos uno de los caminos al azar, si llegamos a un punto sin retorno, o a una intersección ya visitada, recorreremos el camino de casillas ya visitadas en orden inverso(es decir volveremos por donde hemos venido) hasta la anterior intersección, y tomaremos el camino que aun no haya sido visitado.
+
 Si llegamos a una intersección y todos sus posibles caminos ya han sido visitados, entonces desharemos camino hasta la anterior intersección marcada en la pila.
+
 Así continuamente hasta recorrer el laberinto entero.
 
 ## Algoritmo de **Dijkstra**
 (TO DO repasar)
 Por otro lado, cuando el jugador esta cumpliendo una misión y quiere ir a un objetivo concreto, calculamos dijkstra sobre el grafo, partiendo de la casilla en la que se encuentra el jugador.
+
 Partiremos con un vector de distancias al inicio, con todos sus elementos inicializados a INF, y con un vector que nos guarda para cada nodo, el nodo anterior por el que se llega a él.
+
 Partimos de la casilla inicial, metiéndola en la cola de prioridad y marcando su distancia como 0,
-Mientras que sigan quedando casillas por comprobar en la cola lo que hacemos es: sacamos la primera casilla de la cola, recorremos sus adyacentes y para cada uno de sus adyacentes relajamos las aristas
+Mientras que sigan quedando casillas por comprobar en la cola lo que hacemos es: sacamos la primera casilla de la cola, recorremos sus adyacentes y para cada uno de sus adyacentes relajamos las aristas.
+
 Relajar consiste en que si la distancia guardada para ese nodo, es mayor que la distancia de ese nodo adyacente+1, quiere decir que el camino desde ese nodo es mejor que el camino que había guardado anteriormente para ese él. por lo que el nodo anterior pasa a ser el adyacente, y la distancia pasa a ser la del adyacente mas uno.
+
 En este caso al algoritmo le hemos añadido una pequeña modificación, el algoritmo buscará el camino mas corto, pero no por todo el grafo, solo por la parte que ya conoce el jugador, ya que no puede conocer los caminos que aun no ha explorado.
 
 Por ultimo contamos con un método que dado el nodo al que queremos ir, nos devuelve una lista de los indices de las casillas por las cuales tenemos que pasar para llegar desde nuestra casilla origen a la de destino
 
 # Misiones
 En nuestra practica el objetivo final no es que el jugador recorra todo el laberinto sino que encuentre a todos los NPCs y complete todas las misiones que le encomiendes. En nuestro caso todas las misiones consistirán en lo mismo, cada NPC le pedirá al jugador un objeto concreto(no vale cualquiera) que se encontrará situado en algún lugar del laberinto. Para la fácil resolución de las misiones nuestro jugador contará con:
+
 ### Un sistema de memora:
 Nuestro personaje tiene una memoria estupenda, que le ayudará a completar sus misiones, según avanza por el laberinto, nuestro jugador se puede encontrar los objetos o los NPCs.
+
 Cuando se encuentra con un objeto, nuestro jugador lo almacena en "memoria" en una lista de objetos conocidos junto a la posición en la que se encuentra el objeto.
-Cuando se encuentra con un NPCs el jugador guarda en su memoria, el NPC, incluyendo su posición(la casilla en la que se encuentra), y la mision correspondiente a ese NPCs
+
+Cuando se encuentra con un NPCs el jugador guarda en su memoria, el NPC, incluyendo su posición(la casilla en la que se encuentra), y la mision correspondiente a ese NPCs.
+
 En ese momento comprueba si puede realizar una misión, es decir, si para cualquiera de las misiones que tiene pendientes conoce el objeto correspondiente.
+
 Si conoce el objeto y puede realizar la misión, calculara con dijkstra el camino a seguir hasta el objeto, del cual recuerda la posición, y después volverá al NPC correspondiente para entregárselo. En este caso también hemos tenido en cuenta la memoria del jugador, ya que el jugador solo podrá ir a buscar un objeto por los caminos del laberinto que ya conoce.
+
 En caso de no poder realizar todavía ninguna misión continua explorando el laberinto.
+
 ### Sistema de percepción:
+
 Para que nuestro jugador pueda cumplir sus misiones hemos añadido un pequeño y sencillo sistema de percepción, que consiste en que cuando colisiona con una objeto es capaz de reconocer cual es.
 
 #Representación del escenario
@@ -101,6 +116,7 @@ Para que nuestro jugador pueda cumplir sus misiones hemos añadido un pequeño y
 En esta practica, queríamos representar de alguna forma el avance del jugador por el laberinto, y distinguir de alguna forma la parte del laberinto que el jugador ya conoce de la que no.
 Aunque en un momento pensamos en utilizar colores para distinguir las casillas ya visitadas de las que no, finalmente decidimos jugar con la iluminación.
 En un primer momento todo el laberinto se verá completamente a oscuras, o mejor dicho, no se verá nada excepto la primera casilla(en la que empieza el jugador.
+
 El jugador lleva con el una luz que ilumina la casilla en la que esta, pero además, según va avanzando se van encendiendo las luces de cada casilla, de forma que la parte que va conociendo el jugador queda iluminada mientras que la parte desconocida sigue completamente a oscuras.
 
 ## Cámara
