@@ -32,11 +32,30 @@ Puesto que la implementación de este algoritmo era relativamente sencilla si re
 
 # Implementación
 
-## Script Grafo
-## Script LaberintoManager
-## Script Jugador
-## Script Casilla
+## Script Grafo:
+Este script se encarga principalmente de la creación y funcionalidad del Grafo del juego que representa el laberinto.
+El grafo estará representado por un diccionario, que guardará un objeto de la clase NODE con su correspondiente Índex(Conjunto de coordenadas que indican su posición en la matriz que contiene todo el conjunto de casillas).
+En este mismo script encontramos la implementación de esa clase Node, cada nodo guarda su posición(INDEX), si ya ha sido visitado o no por el jugador,y una lista de los nodos adyacentes(successors) a los que se puede acceder desde él (y que se completa al crear el grafo).
+Por último, en este mismo script se puede encontrar la clase dijkstra, que recibe un grafo, la posición inicial y a posición final, aplica el algoritmo sobre el grafo.
+
+## Script LaberintoManager:
+Es la clase principal, implementada por un singleton, ya que será única para todo el juego.
+Se contiene todos los métodos de gestión de las casillas, conteniendo la matriz principal que guarda dichas casillas y el grafo que representa el laberinto.
+Entre otras cosas es la clase encargada de crear el laberinto al principio del juego aplicando el algoritmo de Prim, de crear os objetos  y los NPCs en sus posiciones(elegidas mediante Halton)y de crear las misiones iniciales para cada NPC que luego el jugador tendrá que realizar.
+
+## Script Jugador:
+Se trata de la clase que contiene la funcionalidad principal del jugador, en esta implementamos los métodos tanto para el movimiento del jugador, como para su sistema de memoria, y para la resolución de misiones entre otros.
+
+## Script Casilla:
+Se encarga de la gestión de los muros de la casilla, cada casilla contiene cuatro muros en las cuatro posibles direcciones.
+En la creación del laberinto, estos muros pueden ser desactivados o no, permitiendo o bloqueando el acceso a las distintas casillas vecinas y creando asi los distintos pasillos que conforman el laberinto.
+También se encarga del sistema del encendido de luces.
+
 ## Script CasillaTrigger
+se encarga de gestionar la colisión del jugador con las casillas, cuando el jugador llega a una casilla esta se marca como visitada, y se actualiza la información del jugador, como la casilla actual en la que esta el jugador o la dirección en la que este tiene que moverse.
+
 ## Script Muro
+gestiona los muros de cada casilla, cada muro contiene su orientación respecto a la casilla a la que pertenece, si esta activo o no, y los métodos para activarlo y desactivarlo.
+
 ## Script ObjetivoBehaviour
 ## Script NPC
