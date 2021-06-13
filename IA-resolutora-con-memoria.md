@@ -126,7 +126,24 @@ Por otro lado, pulsando la tecla espacio, cambiamos a una cámara con vista ceni
 ## UI
 Para facilitar la comprensión de lo que esta pasando en el jugo contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparados con el número total de objetos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión)
 
+# Pruebas Realizadas
 
+## Navmesh fallida:
+En un primer momento queríamos utilizar una navmesh para que el jugador recorriera el laberinto y para que fuera a buscar los objetos y realizar las misiones utilizando esa malla de navegación.
+Creamos una Navmesh dinámica que se creaba en tiempo de ejecución en casa una de las casillas y que funcionaba bastante bien.
+
+Sin embargo cuando ya la teníamos implementada nos dimos cuenta de que había un problema.
+La navmesh cubría todo el laberinto por completo, y no teníamos forma de distinguir que partes había visitado ya el jugador de las que no para que el jugador solo se moviera por las partes ya conocidas.
+Intentamos añadir partes a la Navmesh según fuera avanzando casillas, también intentamos cambiar las Layer de la Navmesh pero fu imposible cambiarlas en tiempo de ejecución desde código.
+
+## Resolución del laberinto:
+Primero creamos el algoritmo de **Tremaux**, y le probamos por separado para comprobar que efectivamente funcionaba y recorría todo el laberinto, sin dejarse ninguna zona por explorar, fue fácil de comprobar ya que al terminar todas las casillas estaban iluminadas, lo que afirmaba que había pasado por todas ellas.
+
+## Funcionamiento de Dijkstra:
+Por otro lado, para comprobar que el algoritmo, le fuimos dando distintas casillas iniciales y finales, y para comprobar que generaba bien el camino, cambiamos de color todas las casillas que formaban parte de la lista devuelta por la clase dijkstra, para poder ver a simple vista si funcionaba o no.
+
+## Pruebas finales:
+Por último comprobamos que el sistema funcionara bien y que cumpliera las misiones de forma correcta.
 
 
  
