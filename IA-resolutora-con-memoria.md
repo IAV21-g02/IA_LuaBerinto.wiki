@@ -111,7 +111,7 @@ En caso de no poder realizar todavía ninguna misión continua explorando el lab
 
 Para que nuestro jugador pueda cumplir sus misiones hemos añadido un pequeño y sencillo sistema de percepción, que consiste en que cuando colisiona con una objeto es capaz de reconocer cual es.
 
-#Representación del escenario
+# Representación del escenario
 ## Iluminación
 En esta practica, queríamos representar de alguna forma el avance del jugador por el laberinto, y distinguir de alguna forma la parte del laberinto que el jugador ya conoce de la que no.
 Aunque en un momento pensamos en utilizar colores para distinguir las casillas ya visitadas de las que no, finalmente decidimos jugar con la iluminación.
