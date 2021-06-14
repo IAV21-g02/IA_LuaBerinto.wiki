@@ -4,7 +4,7 @@ Este proyecto surge como trabajo final para la asignatura de **Inteligencia Arti
 
 El proyecto realizado para esta práctica final puede dividirse en las siguientes categorías:
 
-- **Generación procedural** de un entorno de pruebas (laberinto) para testear en diversas situaciones nuestra IA resolutora. Para ello emplearemos una técnica de construcción de laberintos basada en el algoritmo [**Deep Search**](https://es.wikipedia.org/wiki/B%C3%BAsqueda_en_profundidad) de la teoría de **Grafos**. Para obtener más detalles de la implementación realizada consultar el apartado [**Generación procedural del escenario**](https://github.com/IAV21-g02/IA_LuaBerinto/wiki/Generaci%C3%B3n-procedural-del-escenario)
+- **Generación procedural** de un entorno de pruebas (laberinto) para testear en diversas situaciones nuestra IA resolutora. Para ello emplearemos una técnica de construcción de laberintos basada en el algoritmo de [**Prim**](https://es.wikipedia.org/wiki/B%C3%BAsqueda_en_profundidad) de la teoría de **Grafos**. Para obtener más detalles de la implementación realizada consultar el apartado [**Generación procedural del escenario**](https://github.com/IAV21-g02/IA_LuaBerinto/wiki/Generaci%C3%B3n-procedural-del-escenario)
 
 - **IA resolutora con memoria**. Consistirá en un sistema de listas donde almacenaremos la información de la posición en la que se encuentran tanto los objetos que podemos coger durante nuestra exploración como de los NPCs que nos encargarán misiones. Para obtener más detalles de la implementación se recomienda consultar el apartado [**IA resolutora con memoria**](https://github.com/IAV21-g02/IA_LuaBerinto/wiki/IA-resolutora-con-memoria) desarrollado en otra página de esta wiki.
 
