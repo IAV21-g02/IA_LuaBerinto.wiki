@@ -34,9 +34,11 @@ El algoritmo de Prim fue nuestras segunda aproximación a los algoritmos emplead
 
 - Están completamente cerrados y cuentan siempre con una casilla de comienzo y otra de salida.
 
-- Por la forma en la que está creado el laberinto solo puede haber intersecciones en las que confluyan 3 caminos (es decir, intersecciones con forma de T). Sin embargo, el algortimo resolutor funcionaría correctamente si hubiese intersecciones de 4 caminos.
+- Por la forma en la que está creado el laberinto solo puede haber intersecciones en las que confluyan 3 caminos (es decir, intersecciones con forma de T). Sin embargo, el algoritmo resolutor funcionaría correctamente si hubiese intersecciones de 4 caminos.
 
 - No puede haber laberintos con un número inferior a **dos casillas**, es decir, debe de haber un mínimo de 2 filas por 1 columna o de 1 fila por 2 columnas. Esto es necesario para contar con una casilla específica para la entrada y otra distinta para la salida. 
+
+- Todas las casillas son alcanzables por el jugador, no se crean zonas cerradas.
 
 ## Disposición de entidades por el escenario basado en la **Secuencia de Halton**
 
