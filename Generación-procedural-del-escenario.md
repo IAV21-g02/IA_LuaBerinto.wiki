@@ -1,16 +1,9 @@
 Nuestro primer paso a la hora de implementar nuestro proyecto fue desarrollar un entorno jugable en el que pudiésemos trabajar con nuestra IA y realizar las pruebas necesarias sin problemas.  Para ello nos pusimos a investigar sobre algoritmos utilizados para la generación automática de laberintos de entre los que destacamos los siguientes:
 
-## Algoritmo de **Aldous-Broder**
-
-El algoritmo de **Aldous-Broder** es el primero que se nos vino a la mente puesto que fue uno de los tratados en clase (denominado también como **Primero en prof. con vuelta atrás**). 
-
-El funcionamiento del algoritmo se basa en el siguiente principio
-
-(TO DO: RELLENAR)
 
 ## Algoritmo de **Prim** 
 
-El algoritmo de Prim fue nuestras segunda aproximación a los algoritmos empleados para la generación de laberintos. Es un algoritmo empleado en teoría de grafos para encontrar el árbol de recubrimiento mínimo en un **grafo conexo no dirigido**, lo que en nuestro caso se traduce en generar un camino en nuestro laberinto que pase por todas las casillas. Esto es idóneo puesto que así no contaremos con zonas del laberinto que no se puedan acceder (como si ocurre en determinados escenarios empleando el algoritmo de Aldous-Broder). Por ello, decidimos usarlo para nuestro proyecto, puesto que solo tiene un coste en el caso peor del orden de **O(NxM)**, siendo N y M el número de **filas y columnas** en las que podemos dividir nuestro laberinto respectivamente. El procedimiento que emplea Prim para la generación de nuestro escenario es el siguiente:
+El algoritmo de Prim fue nuestras segunda aproximación a los algoritmos empleados para la generación de laberintos. Es un algoritmo empleado en teoría de grafos para encontrar el árbol de recubrimiento mínimo en un **grafo conexo no dirigido**, lo que en nuestro caso se traduce en generar un camino en nuestro laberinto que pase por todas las casillas. Esto es idóneo puesto que así no contaremos con zonas del laberinto que no se puedan acceder. Por ello, decidimos usarlo para nuestro proyecto, puesto que solo tiene un coste en el caso peor del orden de **O(NxM)**, siendo N y M el número de **filas y columnas** en las que podemos dividir nuestro laberinto respectivamente. El procedimiento que emplea Prim para la generación de nuestro escenario es el siguiente:
 
 - Antes de comenzar a iterar sobre las casillas vecinas:
 
@@ -23,10 +16,6 @@ El algoritmo de Prim fue nuestras segunda aproximación a los algoritmos emplead
         - Se "quita el muro" que separa la casilla actual de la casilla vecina que hemos elegido visitar.
         - Añadimos a la lista previamente mencionada las casillas vecinas que no han sido visitadas.
         - Repetir.
-
-## Algoritmo de **división recursiva**
-
-(TO DO: RELLENAR)
 
 ## Características de los laberintos generados
 
