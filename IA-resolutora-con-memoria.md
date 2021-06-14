@@ -31,6 +31,7 @@ Poco tiempo después, mientras seguíamos investigando, encontramos específicam
 Puesto que la implementación de este algoritmo era relativamente sencilla si representábamos nuestro laberinto en forma de grafo decidimos apostar por esta implementación. Además encontramos otra ventaja a la hora de realizar esta implementación: podíamos combinarla con el algoritmo de **Dijkstra**, también de la teoría de grafos, para obtener el camino más corto a los objetos una vez nos encontremos con el NPC que los necesita.
 
 # Implementación
+Principales Scripts
 
 ## Script Grafo:
 Este script se encarga principalmente de la creación y funcionalidad del Grafo del juego que representa el laberinto:
@@ -104,7 +105,7 @@ El ultimo camino recorrido se pintara de amarillo, y será el que se dirija a la
 # Misiones
 En nuestra práctica, el objetivo final no es que el jugador recorra todo el laberinto sino que encuentre a todos los NPCs y complete todas las misiones que le encomiendes. En nuestro caso todas las misiones consistirán en lo mismo: cada NPC le pedirá al jugador un objeto concreto(no vale cualquiera) que se encontrará situado en algún lugar del laberinto ,el jugador deberá encontrarlo, recogerlo, y devolvérselo al NPC. Una vez que termine todas las misiones se dirigirá a la casilla final. Para la fácil resolución de las misiones nuestro jugador contará con:
 
-### Un sistema de memoría:
+### Un sistema de memoria:
 Nuestro personaje tiene una memoria estupenda, que le ayudará a completar sus misiones, según avanza por el laberinto, nuestro jugador se puede encontrar los objetos o los NPCs.
 
 Cuando se encuentra con un objeto, nuestro jugador lo almacena en su  "memoria". Dicha memoria está implementada en forma de una lista de objetos conocidos junto a la posición en la que se encuentra el objeto.
@@ -142,7 +143,11 @@ En esta practica hemos jugado también con la cámara, empezamos por defecto con
 Por otro lado, pulsando la tecla espacio, cambiamos a una cámara con vista cenital, para poder ver desde arriba el avance del jugador, y como se ilumina poco a poco el laberinto a medida que va descubriendo.
 
 ## UI
-Para facilitar la comprensión de lo que esta pasando en el juego, contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparado con el número total de estos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión)
+-Para empezar, contamos con una pantalla de carga en la que se pueden ajustar los parámetros iniciales del juego, tales como el número de filas y de columnas del laberinto, la cantidad de misiones(NPCs) y la velocidad del jugador.
+
+-Para facilitar la comprensión de lo que esta pasando en el juego, contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparado con el número total de estos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión).
+
+-Además al terminar las misiones y el laberinto aparece el tiempo total que ha tardado en recorrerlo.
 
 # Pruebas Realizadas
 
