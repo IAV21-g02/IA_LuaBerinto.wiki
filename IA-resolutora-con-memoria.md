@@ -12,7 +12,7 @@ Su implementación es relativamente sencilla. Consiste en recorrer colocando al 
 
 Sin embargo, pese a ser sencillo, en pocas ocasiones el más eficiente o idóneo para resolver laberintos. Es también relevante que en determinadas distribuciones de laberintos no es capaz de encontrar la salida. En la siguiente imagen mostramos un ejemplo de laberinto irresoluble mediante el algoritmo de la mano derecha.
 
-    (IMAGEN EN PAINT :))
+https://github.com/IAV21-g02/IA_LuaBerinto/blob/main/wiki/LaberintoIrresolubleManoDcha.png
 
 Por los motivos expuestos previamente decidimos continuar con nuestra investigación en busca de algoritmos más eficientes y robustos que fuesen asequibles de implementar, sin descartarlo en el caso de que nuestra búsqueda no fuese satisfactoria.
 
@@ -25,8 +25,6 @@ Poco tiempo después, mientras seguíamos investigando, encontramos específicam
 - No trates de seguir el mismo camino **dos veces**.
 - Si llegas a una **bifurcación** que no has visitado nunca puedes **ir por cualquiera** de los caminos que confluyen en dicha casilla.
 - Si llegas a un **callejón sin salida** o a un **cruce** que ya habías **visitado** retrocedes camino hasta la intersección anterior.
-
-        (si se pueden meter gifs, meter uno aquí con la explicación estaría rechulon)
 
 Puesto que la implementación de este algoritmo era relativamente sencilla si representábamos nuestro laberinto en forma de grafo decidimos apostar por esta implementación. Además encontramos otra ventaja a la hora de realizar esta implementación: podíamos combinarla con el algoritmo de **Dijkstra**, también de la teoría de grafos, para obtener el camino más corto a los objetos una vez nos encontremos con el NPC que los necesita.
 
@@ -52,7 +50,7 @@ En esta implementamos los métodos tanto para el movimiento del jugador, como pa
 
 ## Script Casilla:
 Se encarga de la gestión de los muros de la casilla, cada casilla contiene cuatro muros en las cuatro posibles direcciones.
-En la creación del laberinto, estos muros pueden ser desactivados o no, permitiendo o bloqueando el acceso a las distintas casillas vecinas y creando asi los distintos pasillos que conforman el laberinto.
+En la creación del laberinto, estos muros pueden ser desactivados o no, permitiendo o bloqueando el acceso a las distintas casillas vecinas y creando así los distintos pasillos que conforman el laberinto.
 También se encarga del sistema del encendido de luces.
 
 ## Script CasillaTrigger:
@@ -86,20 +84,20 @@ Lo implementamos de la siguiente forma:
 
 ## Algoritmo de **Dijkstra**
 (TO DO repasar)
-Por otro lado, cuando el jugador esta cumpliendo una misión y quiere ir a un objetivo concreto, calculamos **dijkstra** sobre el grafo, partiendo de la casilla en la que se encuentra el jugador.
+Por otro lado, cuando el jugador esta cumpliendo una misión y quiere ir a un objetivo concreto, calculamos el camino más corto aplicando **dijkstra** sobre el grafo, partiendo de la casilla en la que se encuentra el jugador.
 
-Partiremos con un **vector de distancias** al inicio, con todos sus elementos inicializados a **INF**, y con un vector que nos guarda para cada nodo, el nodo anterior por el que se llega a él.
+Empezamos con un **vector de distancias**, con todos sus elementos inicializados a **INF**, y con un vector que nos guarda para cada nodo, el nodo anterior por el que se llega a él.
 
 Comenzamos metiendo la casilla inicial en la cola de prioridad y marcando su distancia como 0,
 Mientras que sigan quedando casillas por comprobar en la cola lo que hacemos es: sacamos la primera casilla de la cola, recorremos sus adyacentes y para cada uno de sus adyacentes relajamos las aristas.
 
-**Relajar** consiste en que si la distancia guardada para ese nodo, es mayor que la distancia de ese nodo adyacente+1, quiere decir que el camino desde ese nodo es mejor que el camino que había guardado anteriormente para ese él. por lo que el nodo anterior pasa a ser el adyacente, y la distancia pasa a ser la del adyacente mas uno.
+**Relajar** consiste en comprobar si la distancia guardada para ese nodo adyacente es mayor que la distancia del nodo que estamos procesando + 1. En caso que esa condición se cumpla, quiere decir que el camino desde ese nodo al adyacente es mejor que el camino que había guardado anteriormente para dicho adyacente. Por tanto, nodo anterior pasa a ser el nodo procesado, y la distancia al mismo pasa a ser la del nodo que estamos procesando + 1.
 
 En este caso al algoritmo le hemos añadido una pequeña **modificación** para adaptarlo al conocimiento que el jugador tiene del mapa: el algoritmo buscará el **camino más corto**, pero no por todo el grafo. Solo tendrá en cuenta las **casillas conocidas** por el jugador, ya que no puede encontrar el trayecto más corto por zonas que aun no ha explorado.
 
 Por último, contamos con un método que dado el nodo al que queremos ir, nos devuelve una lista de los índices de las casillas por las cuales tenemos que pasar para llegar desde nuestra casilla origen a la de destino.
-Estos caminos devueltos por el algoritmo se mostrarán pintados en cyan, a medida que el jugador va siguiendo el camino las casillas vuelven a su color normal.
-El ultimo camino recorrido se pintara de amarillo, y será el que se dirija a la casilla final.
+Estos caminos devueltos por el algoritmo se mostrarán pintados en cian, a medida que el jugador va siguiendo el camino las casillas vuelven a su color normal.
+El último camino recorrido se pintara de amarillo, y será el que marque el camino a la casilla final.
 
 
 # Misiones
@@ -124,7 +122,7 @@ Para que nuestro jugador pueda cumplir sus misiones hemos añadido un pequeño y
 
 # Representación del escenario
 ## Iluminación
-En esta practica, queríamos representar de alguna forma el avance del jugador por el laberinto, y distinguir de alguna forma la parte del laberinto que el jugador ya conoce de la que no.
+En esta práctica, queríamos representar de alguna forma el avance del jugador por el laberinto, y distinguir de alguna forma la parte del laberinto que el jugador ya conoce de la que no.
 Aunque en un momento pensamos en utilizar colores para distinguir las casillas ya visitadas de las que no, finalmente decidimos jugar con la iluminación.
 En un primer momento todo el laberinto se verá completamente a oscuras, o mejor dicho, no se verá nada excepto la primera casilla(en la que empieza el jugador.
 
@@ -139,15 +137,16 @@ Para introducir información adicional, algunas casillas tienen luces de colores
 - **Amarillo** ->la casilla de salida del laberinto.
 
 ## Cámara
-En esta practica hemos jugado también con la cámara, empezamos por defecto con una cámara en tercera persona que sigue al jugador en su recorrido, de forma que solo puedes ver lo que ve el jugador, para sentirte atrapado como él.
-Por otro lado, pulsando la tecla espacio, cambiamos a una cámara con vista cenital, para poder ver desde arriba el avance del jugador, y como se ilumina poco a poco el laberinto a medida que va descubriendo.
+En esta practica hemos jugado también con la cámara, empezamos por defecto con una cámara con vista cenital, para poder ver desde arriba el avance del jugador, y como se ilumina poco a poco el laberinto a medida que va descubriendo
+
+Por otro lado, pulsando la tecla espacio, cambiamos a una cámara en tercera persona que sigue al jugador en su recorrido, de forma que solo puedes ver lo que ve el jugador, para sentirte atrapado como él.
 
 ## UI
--Para empezar, contamos con una pantalla de carga en la que se pueden ajustar los parámetros iniciales del juego, tales como el número de filas y de columnas del laberinto, la cantidad de misiones(NPCs) y la velocidad del jugador.
+- Para empezar, contamos con una pantalla de carga en la que se pueden **ajustar** los **parámetros** iniciales del juego, tales como el número de **filas** y de **columnas** del laberinto, la **cantidad de misiones**(NPCs) y la **velocidad** del jugador.
 
--Para facilitar la comprensión de lo que esta pasando en el juego, contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparado con el número total de estos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión).
+- Para facilitar la comprensión de lo que esta pasando en el juego, contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparado con el número total de estos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión).
 
--Además al terminar las misiones y el laberinto aparece el tiempo total que ha tardado en recorrerlo.
+- Además al terminar las misiones y el laberinto aparece el tiempo total que ha tardado en recorrerlo.
 
 # Pruebas Realizadas
 
