@@ -97,10 +97,12 @@ Mientras que sigan quedando casillas por comprobar en la cola lo que hacemos es:
 En este caso al algoritmo le hemos añadido una pequeña **modificación** para adaptarlo al conocimiento que el jugador tiene del mapa: el algoritmo buscará el **camino más corto**, pero no por todo el grafo. Solo tendrá en cuenta las **casillas conocidas** por el jugador, ya que no puede encontrar el trayecto más corto por zonas que aun no ha explorado.
 
 Por último, contamos con un método que dado el nodo al que queremos ir, nos devuelve una lista de los índices de las casillas por las cuales tenemos que pasar para llegar desde nuestra casilla origen a la de destino.
+Estos caminos devueltos por el algoritmo se mostrarán pintados en cyan, a medida que el jugador va siguiendo el camino las casillas vuelven a su color normal.
+El ultimo camino recorrido se pintara de amarillo, y será el que se dirija a la casilla final.
 
 
 # Misiones
-En nuestra práctica, el objetivo final no es que el jugador recorra todo el laberinto sino que encuentre a todos los NPCs y complete todas las misiones que le encomiendes. En nuestro caso todas las misiones consistirán en lo mismo: cada NPC le pedirá al jugador un objeto concreto(no vale cualquiera) que se encontrará situado en algún lugar del laberinto. Para la fácil resolución de las misiones nuestro jugador contará con:
+En nuestra práctica, el objetivo final no es que el jugador recorra todo el laberinto sino que encuentre a todos los NPCs y complete todas las misiones que le encomiendes. En nuestro caso todas las misiones consistirán en lo mismo: cada NPC le pedirá al jugador un objeto concreto(no vale cualquiera) que se encontrará situado en algún lugar del laberinto ,el jugador deberá encontrarlo, recogerlo, y devolvérselo al NPC. Una vez que termine todas las misiones se dirigirá a la casilla final. Para la fácil resolución de las misiones nuestro jugador contará con:
 
 ### Un sistema de memoría:
 Nuestro personaje tiene una memoria estupenda, que le ayudará a completar sus misiones, según avanza por el laberinto, nuestro jugador se puede encontrar los objetos o los NPCs.
@@ -127,6 +129,14 @@ En un primer momento todo el laberinto se verá completamente a oscuras, o mejor
 
 El jugador lleva con el una luz que ilumina la casilla en la que esta, pero además, según va avanzando se van encendiendo las luces de cada casilla, de forma que la parte que va conociendo el jugador queda iluminada mientras que la parte desconocida sigue completamente a oscuras.
 
+Para introducir información adicional, algunas casillas tienen luces de colores que representan:
+
+- **Azul**-> los objetos.
+
+- **Verde** -> los NPCs.
+
+- **Amarillo** ->la casilla de salida del laberinto.
+
 ## Cámara
 En esta practica hemos jugado también con la cámara, empezamos por defecto con una cámara en tercera persona que sigue al jugador en su recorrido, de forma que solo puedes ver lo que ve el jugador, para sentirte atrapado como él.
 Por otro lado, pulsando la tecla espacio, cambiamos a una cámara con vista cenital, para poder ver desde arriba el avance del jugador, y como se ilumina poco a poco el laberinto a medida que va descubriendo.
@@ -152,6 +162,9 @@ Por otro lado, para comprobar que el algoritmo de Dijkstra funcionaba de la form
 
 ## Pruebas finales:
 Por último comprobamos que el sistema funcionara bien y que cumpliera las misiones de forma correcta.
+
+## Pruebas de iluminación:
+Hicimos algunas pruebas con el sistema de iluminación para que las luces no iluminaras las casillas de al lado y solo iluminaran la casilla en la que están situadas. Además hicimos pruebas con diversos colores para comprobar que se vieran bien, no demasiado oscuros(como nos paso con algunos) ni demasiado chillones.
 
 
  
