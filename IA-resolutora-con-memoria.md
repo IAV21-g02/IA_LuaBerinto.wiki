@@ -161,11 +161,16 @@ Intentamos añadir partes a la Navmesh según fuera avanzando casillas, también
 ## Resolución del laberinto:
 Primero creamos el algoritmo de **Tremaux** y le probamos por separado para comprobar que efectivamente funcionaba y recorría todo el laberinto, sin dejarse ninguna zona por explorar. Fue fácil de comprobar ya que al terminar todas las casillas estaban iluminadas, lo que afirmaba que había pasado por todas ellas.
 
+[![image](https://github.com/IAV21-g02/IA_LuaBerinto/blob/main/wiki/ChanchullosBehaviour.png)](https://youtu.be/zxIBuk2Aoek)
+
 ## Funcionamiento de Dijkstra:
-Por otro lado, para comprobar que el algoritmo de Dijkstra funcionaba de la forma esperada, le fuimos dando distintas casillas iniciales y finales, y para comprobar que generaba bien el camino, cambiamos de color todas las casillas que formaban parte de la lista devuelta por el algoritmo. De esa forma éramos capaces de comprobar a simple vista si el resultado obtenido era el esperado o no 
+Por otro lado, para comprobar que el algoritmo de Dijkstra funcionaba de la forma esperada, le fuimos dando distintas casillas iniciales y finales, y para comprobar que generaba bien el camino, cambiamos de color todas las casillas que formaban parte de la lista devuelta por el algoritmo. De esa forma éramos capaces de comprobar a simple vista si el resultado obtenido era el esperado o no. 
 
 ## Pruebas finales:
-Por último comprobamos que el sistema funcionara bien y que cumpliera las misiones de forma correcta.
+Por último comprobamos que el sistema funcionara bien y que cumpliera las misiones de forma correcta. Haciendo click en la siguiente imagen puedes acceder al video con las pruebas.
+
+[![image](https://github.com/IAV21-g02/IA_LuaBerinto/blob/main/wiki/ChanchullosBehaviour.png)](https://youtu.be/6Ed5CMk4X20)
+
 
 ## Pruebas de iluminación:
 Hicimos algunas pruebas con el sistema de iluminación para que las luces no iluminaras las casillas de al lado y solo iluminaran la casilla en la que están situadas. Además hicimos pruebas con diversos colores para comprobar que se vieran bien, no demasiado oscuros(como nos paso con algunos) ni demasiado chillones.
