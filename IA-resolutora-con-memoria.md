@@ -12,7 +12,7 @@ Su implementación es relativamente sencilla. Consiste en recorrer colocando al 
 
 Sin embargo, pese a ser sencillo, en pocas ocasiones el más eficiente o idóneo para resolver laberintos. Es también relevante que en determinadas distribuciones de laberintos no es capaz de encontrar la salida. En la siguiente imagen mostramos un ejemplo de laberinto irresoluble mediante el algoritmo de la mano derecha.
 
-https://github.com/IAV21-g02/IA_LuaBerinto/blob/main/wiki/LaberintoIrresolubleManoDcha.png
+![image](https://github.com/IAV21-g02/IA_LuaBerinto/blob/main/wiki/LaberintoIrresolubleManoDcha.png)
 
 Por los motivos expuestos previamente decidimos continuar con nuestra investigación en busca de algoritmos más eficientes y robustos que fuesen asequibles de implementar, sin descartarlo en el caso de que nuestra búsqueda no fuese satisfactoria.
 
