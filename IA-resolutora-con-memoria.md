@@ -33,18 +33,21 @@ Puesto que la implementación de este algoritmo era relativamente sencilla si re
 # Implementación
 
 ## Script Grafo:
-Este script se encarga principalmente de la creación y funcionalidad del Grafo del juego que representa el laberinto.
-El grafo estará representado por un diccionario, que guardará un objeto de la clase NODE con su correspondiente Índex(Conjunto de coordenadas que indican su posición en la matriz que contiene todo el conjunto de casillas).
-En este mismo script encontramos la implementación de esa clase Node, cada nodo guarda su posición(INDEX), si ya ha sido visitado o no por el jugador,y una lista de los nodos adyacentes(successors) a los que se puede acceder desde él (y que se completa al crear el grafo).
-Por último, en este mismo script se puede encontrar la clase dijkstra, que recibe un grafo, la posición inicial y a posición final, aplica el algoritmo sobre el grafo.
+Este script se encarga principalmente de la creación y funcionalidad del Grafo del juego que representa el laberinto:
+- El grafo estará representado por un **diccionario**, que guardará un objeto de la clase **Node** con su correspondiente **Índex**(Conjunto de coordenadas que indican su posición en la matriz que contiene todo el conjunto de casillas).
+- En este mismo script encontramos la implementación de esa clase **Node**, cada nodo guarda su posición(INDEX), si ya ha sido visitado o no por el jugador,y una lista de los nodos adyacentes(successors) a los que se puede acceder desde él (y que se completa al crear el grafo).
+- Por último, en este mismo script se puede encontrar la clase **dijkstra**, que recibe un grafo, la posición inicial y a posición final, aplica el algoritmo sobre el grafo.
 
 ## Script LaberintoManager:
-Es la clase principal, implementada por un singleton, ya que será única para todo el juego.
-Se contiene todos los métodos de gestión de las casillas, conteniendo la matriz principal que guarda dichas casillas y el grafo que representa el laberinto.
-Entre otras cosas es la clase encargada de crear el laberinto al principio del juego aplicando el algoritmo de Prim, de crear os objetos  y los NPCs en sus posiciones(elegidas mediante Halton)y de crear las misiones iniciales para cada NPC que luego el jugador tendrá que realizar.
+Es la clase principal, implementada por un **singleton**, ya que será única para todo el juego.
+Contiene todos los métodos de gestión de las casillas, conteniendo la matriz principal que guarda dichas casillas y el grafo que representa el laberinto.
+
+Entre otras cosas es la clase encargada de crear el laberinto al principio del juego aplicando el algoritmo de **Prim**, de crear los objetos  y los NPCs en sus posiciones utilizando la secuencia de **Halton** y de crear las misiones iniciales para cada NPC que luego el jugador tendrá que realizar.
 
 ## Script Jugador:
-Se trata de la clase que contiene la funcionalidad principal del jugador, en esta implementamos los métodos tanto para el movimiento del jugador, como para su sistema de memoria, y para la resolución de misiones entre otros.
+Se trata de la clase que contiene la funcionalidad principal del jugador. 
+
+En esta implementamos los métodos tanto para el movimiento del jugador, como para su sistema de memoria, y para la resolución de misiones entre otros. Para más información de como funciona el sistema de movimiento consultar el apartado [navegación](#nav) tratado en este mismo documento.
 
 ## Script Casilla:
 Se encarga de la gestión de los muros de la casilla, cada casilla contiene cuatro muros en las cuatro posibles direcciones.
@@ -52,58 +55,63 @@ En la creación del laberinto, estos muros pueden ser desactivados o no, permiti
 También se encarga del sistema del encendido de luces.
 
 ## Script CasillaTrigger:
-se encarga de gestionar la colisión del jugador con las casillas, cuando el jugador llega a una casilla esta se marca como visitada, y se actualiza la información del jugador, como la casilla actual en la que esta el jugador o la dirección en la que este tiene que moverse.
+se encarga de gestionar la colisión del jugador con las casillas. Cuando el jugador llega a una casilla esta se marca como visitada, y se actualiza la información del jugador, como la casilla actual en la que encuentra o la dirección en la que este tiene que moverse.
 
 ## Script Muro:
-gestiona los muros de cada casilla, cada muro contiene su orientación respecto a la casilla a la que pertenece, si esta activo o no, y los métodos para activarlo y desactivarlo.
+Gestiona los muros de cada casilla. 
+
+Cada muro contiene su orientación respecto a la casilla a la que pertenece, si esta activo o no, y los métodos para activarlo y desactivarlo.
 
 ## Script ObjetivoBehaviour:
-Contiene la posición del objeto(el Index de la casilla en la que se encuentra)y la información de si ha sido recogido por el jugador o no.
+Contiene la posición del objeto(el **Index** de la casilla en la que se encuentra)y la información de si ha sido recogido por el jugador o no.
 
 ## Script NPC
-Contiene la información sobre la posición del su posición(el Index de la casilla en la que se encuentra) y sobre su misión correspondiente.
+Contiene la información sobre la posición en la que se encuentra en la matriz del laberinto, (el **Index** de la casilla en la que se encuentra), sobre su misión correspondiente y sobre el objeto que necesita recibir para completar su misión.
 
-# Navegación
- Una de las partes mas importantes de nuestra IA es como se mueve el jugador a través de los pasillos del laberinto. En nuestro caso tenemos dos tipos de navegación distinta según si el jugador esta explorando nuevas zonas del laberinto o si esta cumpliendo alguna misión.
+# <a name="nav"></a>Navegación
+Una de los apartados más importantes de nuestra IA es como se mueve el jugador a través de los pasillos del laberinto. En nuestro caso tenemos dos tipos de navegación distinta según si el jugador esta explorando nuevas zonas del laberinto o si esta cumpliendo alguna misión.
 
 ## Algoritmo de **Tremaux**
 Este es el algoritmo que finalmente decidimos utilizar para la exploración del laberinto, nos asegura recorrer el laberinto completo, sin dejarnos ninguna parte por visitar.
 
 Lo implementamos de la siguiente forma:
-Avanzamos casilla a casilla, siempre por las que aun no han sido visitadas guardando las casillas por las que hemos pasado en una pila, cuando llegamos a una intersección, la guardamos en una pila y elegimos uno de los caminos al azar, si llegamos a un punto sin retorno, o a una intersección ya visitada, recorreremos el camino de casillas ya visitadas en orden inverso(es decir volveremos por donde hemos venido) hasta la anterior intersección, y tomaremos el camino que aun no haya sido visitado.
+- Avanzamos casilla a casilla, siempre por las que aun no han sido visitadas guardando las casillas por las que hemos pasado en una pila. Cuando llegamos a una intersección, la guardamos en otra pila distinta (que denominamos **Cruces**) y elegimos uno de los caminos al azar.
 
-Si llegamos a una intersección y todos sus posibles caminos ya han sido visitados, entonces desharemos camino hasta la anterior intersección marcada en la pila.
+- Si llegamos a un punto sin retorno, o a una intersección ya visitada, recorreremos el camino de casillas ya visitadas en orden inverso(es decir volveremos por donde hemos venido) hasta la anterior intersección, y tomaremos el camino que aun no haya sido visitado.
 
-Así continuamente hasta recorrer el laberinto entero.
+- Si llegamos a una intersección y todos sus posibles caminos ya han sido visitados, entonces damos media vuelta hasta la anterior intersección marcada en la pila.
+
+- Repetimos este proceso hasta recorrer el laberinto entero.
 
 ## Algoritmo de **Dijkstra**
 (TO DO repasar)
-Por otro lado, cuando el jugador esta cumpliendo una misión y quiere ir a un objetivo concreto, calculamos dijkstra sobre el grafo, partiendo de la casilla en la que se encuentra el jugador.
+Por otro lado, cuando el jugador esta cumpliendo una misión y quiere ir a un objetivo concreto, calculamos **dijkstra** sobre el grafo, partiendo de la casilla en la que se encuentra el jugador.
 
-Partiremos con un vector de distancias al inicio, con todos sus elementos inicializados a INF, y con un vector que nos guarda para cada nodo, el nodo anterior por el que se llega a él.
+Partiremos con un **vector de distancias** al inicio, con todos sus elementos inicializados a **INF**, y con un vector que nos guarda para cada nodo, el nodo anterior por el que se llega a él.
 
-Partimos de la casilla inicial, metiéndola en la cola de prioridad y marcando su distancia como 0,
+Comenzamos metiendo la casilla inicial en la cola de prioridad y marcando su distancia como 0,
 Mientras que sigan quedando casillas por comprobar en la cola lo que hacemos es: sacamos la primera casilla de la cola, recorremos sus adyacentes y para cada uno de sus adyacentes relajamos las aristas.
 
-Relajar consiste en que si la distancia guardada para ese nodo, es mayor que la distancia de ese nodo adyacente+1, quiere decir que el camino desde ese nodo es mejor que el camino que había guardado anteriormente para ese él. por lo que el nodo anterior pasa a ser el adyacente, y la distancia pasa a ser la del adyacente mas uno.
+**Relajar** consiste en que si la distancia guardada para ese nodo, es mayor que la distancia de ese nodo adyacente+1, quiere decir que el camino desde ese nodo es mejor que el camino que había guardado anteriormente para ese él. por lo que el nodo anterior pasa a ser el adyacente, y la distancia pasa a ser la del adyacente mas uno.
 
-En este caso al algoritmo le hemos añadido una pequeña modificación, el algoritmo buscará el camino mas corto, pero no por todo el grafo, solo por la parte que ya conoce el jugador, ya que no puede conocer los caminos que aun no ha explorado.
+En este caso al algoritmo le hemos añadido una pequeña **modificación** para adaptarlo al conocimiento que el jugador tiene del mapa: el algoritmo buscará el **camino más corto**, pero no por todo el grafo. Solo tendrá en cuenta las **casillas conocidas** por el jugador, ya que no puede encontrar el trayecto más corto por zonas que aun no ha explorado.
 
-Por ultimo contamos con un método que dado el nodo al que queremos ir, nos devuelve una lista de los indices de las casillas por las cuales tenemos que pasar para llegar desde nuestra casilla origen a la de destino
+Por último, contamos con un método que dado el nodo al que queremos ir, nos devuelve una lista de los índices de las casillas por las cuales tenemos que pasar para llegar desde nuestra casilla origen a la de destino.
+
 
 # Misiones
-En nuestra practica el objetivo final no es que el jugador recorra todo el laberinto sino que encuentre a todos los NPCs y complete todas las misiones que le encomiendes. En nuestro caso todas las misiones consistirán en lo mismo, cada NPC le pedirá al jugador un objeto concreto(no vale cualquiera) que se encontrará situado en algún lugar del laberinto. Para la fácil resolución de las misiones nuestro jugador contará con:
+En nuestra práctica, el objetivo final no es que el jugador recorra todo el laberinto sino que encuentre a todos los NPCs y complete todas las misiones que le encomiendes. En nuestro caso todas las misiones consistirán en lo mismo: cada NPC le pedirá al jugador un objeto concreto(no vale cualquiera) que se encontrará situado en algún lugar del laberinto. Para la fácil resolución de las misiones nuestro jugador contará con:
 
-### Un sistema de memora:
+### Un sistema de memoría:
 Nuestro personaje tiene una memoria estupenda, que le ayudará a completar sus misiones, según avanza por el laberinto, nuestro jugador se puede encontrar los objetos o los NPCs.
 
-Cuando se encuentra con un objeto, nuestro jugador lo almacena en "memoria" en una lista de objetos conocidos junto a la posición en la que se encuentra el objeto.
+Cuando se encuentra con un objeto, nuestro jugador lo almacena en su  "memoria". Dicha memoria está implementada en forma de una lista de objetos conocidos junto a la posición en la que se encuentra el objeto.
 
-Cuando se encuentra con un NPCs el jugador guarda en su memoria, el NPC, incluyendo su posición(la casilla en la que se encuentra), y la mision correspondiente a ese NPCs.
+Cuando se encuentra con un NPC el jugador lo guarda en su memoria, incluyendo también su posición(la casilla en la que se encuentra), y la misión correspondiente a dicho NPC.
 
 En ese momento comprueba si puede realizar una misión, es decir, si para cualquiera de las misiones que tiene pendientes conoce el objeto correspondiente.
 
-Si conoce el objeto y puede realizar la misión, calculara con dijkstra el camino a seguir hasta el objeto, del cual recuerda la posición, y después volverá al NPC correspondiente para entregárselo. En este caso también hemos tenido en cuenta la memoria del jugador, ya que el jugador solo podrá ir a buscar un objeto por los caminos del laberinto que ya conoce.
+Si conoce el objeto y puede realizar la misión, calculara con **dijkstra** el camino a seguir hasta el objeto, del cual recuerda la posición, y después volverá al NPC correspondiente para entregárselo. En este caso también hemos tenido en cuenta la memoria del jugador, ya que el jugador solo podrá ir a buscar un objeto por los caminos del laberinto que ya conoce.
 
 En caso de no poder realizar todavía ninguna misión continua explorando el laberinto.
 
@@ -124,23 +132,23 @@ En esta practica hemos jugado también con la cámara, empezamos por defecto con
 Por otro lado, pulsando la tecla espacio, cambiamos a una cámara con vista cenital, para poder ver desde arriba el avance del jugador, y como se ilumina poco a poco el laberinto a medida que va descubriendo.
 
 ## UI
-Para facilitar la comprensión de lo que esta pasando en el jugo contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparados con el número total de objetos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión)
+Para facilitar la comprensión de lo que esta pasando en el juego, contamos con una interfaz de usuario que nos muestra cuantos NPCs hemos encontrado, comparado con el número total de NPCs, el número de objetos conocidos comparado con el número total de estos y el estado actual del juego(si el jugador esta explorando o cumpliendo una misión)
 
 # Pruebas Realizadas
 
 ## Navmesh fallida:
-En un primer momento queríamos utilizar una navmesh para que el jugador recorriera el laberinto y para que fuera a buscar los objetos y realizar las misiones utilizando esa malla de navegación.
-Creamos una Navmesh dinámica que se creaba en tiempo de ejecución en casa una de las casillas y que funcionaba bastante bien.
+En un primer momento queríamos utilizar una **navmesh** para que el jugador recorriera el laberinto y para que fuera a buscar los objetos y realizar las misiones utilizando esa malla de navegación.
+Creamos una Navmesh **dinámica** que se creaba en tiempo de ejecución en casa una de las casillas y que funcionaba bastante bien. Para ello incluimos 
 
 Sin embargo cuando ya la teníamos implementada nos dimos cuenta de que había un problema.
 La navmesh cubría todo el laberinto por completo, y no teníamos forma de distinguir que partes había visitado ya el jugador de las que no para que el jugador solo se moviera por las partes ya conocidas.
 Intentamos añadir partes a la Navmesh según fuera avanzando casillas, también intentamos cambiar las Layer de la Navmesh pero fu imposible cambiarlas en tiempo de ejecución desde código.
 
 ## Resolución del laberinto:
-Primero creamos el algoritmo de **Tremaux**, y le probamos por separado para comprobar que efectivamente funcionaba y recorría todo el laberinto, sin dejarse ninguna zona por explorar, fue fácil de comprobar ya que al terminar todas las casillas estaban iluminadas, lo que afirmaba que había pasado por todas ellas.
+Primero creamos el algoritmo de **Tremaux** y le probamos por separado para comprobar que efectivamente funcionaba y recorría todo el laberinto, sin dejarse ninguna zona por explorar. Fue fácil de comprobar ya que al terminar todas las casillas estaban iluminadas, lo que afirmaba que había pasado por todas ellas.
 
 ## Funcionamiento de Dijkstra:
-Por otro lado, para comprobar que el algoritmo, le fuimos dando distintas casillas iniciales y finales, y para comprobar que generaba bien el camino, cambiamos de color todas las casillas que formaban parte de la lista devuelta por la clase dijkstra, para poder ver a simple vista si funcionaba o no.
+Por otro lado, para comprobar que el algoritmo de Dijkstra funcionaba de la forma esperada, le fuimos dando distintas casillas iniciales y finales, y para comprobar que generaba bien el camino, cambiamos de color todas las casillas que formaban parte de la lista devuelta por el algoritmo. De esa forma éramos capaces de comprobar a simple vista si el resultado obtenido era el esperado o no 
 
 ## Pruebas finales:
 Por último comprobamos que el sistema funcionara bien y que cumpliera las misiones de forma correcta.
