@@ -83,7 +83,6 @@ Lo implementamos de la siguiente forma:
 - Repetimos este proceso hasta recorrer el laberinto entero.
 
 ## Algoritmo de **Dijkstra**
-(TO DO repasar)
 Por otro lado, cuando el jugador esta cumpliendo una misión y quiere ir a un objetivo concreto, calculamos el camino más corto aplicando **dijkstra** sobre el grafo, partiendo de la casilla en la que se encuentra el jugador.
 
 Empezamos con un **vector de distancias**, con todos sus elementos inicializados a **INF**, y con un vector que nos guarda para cada nodo, el nodo anterior por el que se llega a él.
